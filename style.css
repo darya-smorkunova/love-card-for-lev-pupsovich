@@ -1,0 +1,204 @@
+:root {
+    --bg-1: #F2D7D9;
+    --bg-2: #E8C9D4;
+    --bg-3: #F5E6E8;
+
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-shadow-1: rgba(200, 130, 150, 0.4);
+    --card-shadow-2: rgba(180, 150, 170, 0.3);
+
+    --title-1: #C97B8E;
+    --title-2: #D68A9C;
+    --title-3: #E0A0B0;
+    --title-4: #EBB8C4;
+
+    --subtitle: #B08A96;
+    --message-text: #7D5560;
+    --message-bg-1: #FBF2F4;
+    --message-bg-2: #F5E0E5;
+
+    --btn-1: #C97B8E;
+    --btn-2: #E0A0B0;
+    --btn-shadow-1: rgba(201, 123, 142, 0.5);
+    --btn-shadow-2: rgba(224, 160, 176, 0.35);
+
+    --counter: #B08A96;
+}
+
+/* ========== БАЗА ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Gabriela', cursive;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+
+    overflow: hidden;
+    position: relative;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><text y="20" font-size="20">💕</text></svg>') 16 16, auto;
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ========== ЛЕТЯЩИЕ СЕРДЕЧКИ ========== */
+.hearts-bg {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart-float {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    opacity: 0.7;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ========== КАРТОЧКА ========== */
+.card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 480px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    padding: 40px 32px;
+    border-radius: 32px;
+    box-shadow:
+        0 20px 60px var(--card-shadow-1),
+        0 8px 20px var(--card-shadow-2);
+    text-align: center;
+    animation: cardAppear 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardAppear {
+    0%   { transform: scale(0.85) translateY(30px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ========== ЗАГОЛОВОК ========== */
+.title {
+    font-family: 'Comforter Brush', cursive;
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+    background: linear-gradient(45deg, var(--title-1), var(--title-2), var(--title-3), var(--title-4));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgba(209, 107, 165, 0.15);
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--subtitle);
+    margin-bottom: 28px;
+}
+
+/* ========== СООБЩЕНИЕ ========== */
+.message-box {
+    min-height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--message-bg-1), var(--message-bg-2));
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: inset 0 2px 8px rgba(200, 150, 220, 0.12);
+}
+
+.message {
+    font-size: 1.25rem;
+    color: var(--message-text);
+    line-height: 1.5;
+    font-weight: 700;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.message.fade-out {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+}
+
+/* ========== КНОПКА ========== */
+/* ========== КНОПКА: МЯГКАЯ ПОДУШЕЧКА ========== */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 18px 44px;
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, var(--btn-1), var(--btn-2));
+    color: white;
+    font-family: 'Gabriela', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+
+    cursor: inherit;
+
+    /* Многослойная тень — создаёт ощущение объёма */
+    box-shadow:
+        0 10px 0 rgba(160, 100, 130, 0.35),      /* нижняя «толщина» кнопки */
+        0 14px 28px var(--btn-shadow-1),          /* большая мягкая тень */
+        0 6px 12px var(--btn-shadow-2),           /* средняя тень */
+        inset 0 2px 4px rgba(255, 255, 255, 0.5); /* блик сверху — «пухлость» */
+
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 14px 0 rgba(160, 100, 130, 0.35),
+        0 18px 36px var(--btn-shadow-1),
+        0 8px 16px var(--btn-shadow-2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 4px 0 rgba(160, 100, 130, 0.35),
+        0 8px 16px var(--btn-shadow-1),
+        0 3px 6px var(--btn-shadow-2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.btn-emoji {
+    font-size: 1.3rem;
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.btn:hover .btn-emoji {
+    transform: rotate(-20deg) scale(1.2);
+}
+
+/* ========== СЧЁТЧИК ========== */
+.counter {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--counter);
+}
